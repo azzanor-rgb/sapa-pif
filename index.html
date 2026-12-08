@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Ruangan Prodi PIF</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: #0f172a; color: #fff; text-align: center; padding: 18px 12px; }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: 1px; }
+    header p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+    main { flex: 1; max-width: 460px; width: 92%; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .group { margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; color: #1e293b; font-size: 14px; }
+    select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #f8fafc; }
+    hr { border: none; border-top: 1px solid #e2e8f0; margin: 18px 0; }
+    button { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight:bold; cursor: pointer; margin-top: 8px; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .notif { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 14px; text-align: center; font-size: 13px; font-weight: bold; }
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 14px; font-size: 12px; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PANEL RUANG PRODI PIF</h1>
+    <p>Kontrol Papan Informasi Digital</p>
+  </header>
+
+  <main>
+    <div id="notif" class="notif">Data berhasil diperbarui ke LED Matrix!</div>
+
+    <form id="panelForm">
+      <div class="group">
+        <label for="ruangan">STATUS RUANGAN:</label>
+        <select id="ruangan" name="ruangan">
+          <option value="PIF">PIF</option>
+          <option value="RAPAT">RAPAT</option>
+        </select>
+      </div>
+
+      <hr>
+
+      <!-- Ubah tulisan label DOSEN 1 - DOSEN 4 sesuai nama dosen asli -->
+      <div class="group">
+        <label for="d0">DOSEN 1:</label>
+        <select id="d0" name="d0">
+          <option value="ADA">ADA</option>
+          <option value="TIDAK ADA">TIDAK ADA</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="d1">DOSEN 2:</label>
+        <select id="d1" name="d1">
+          <option value="ADA">ADA</option>
+          <option value="TIDAK ADA">TIDAK ADA</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="d2">DOSEN 3:</label>
+        <select id="d2" name="d2">
+          <option value="ADA">ADA</option>
+          <option value="TIDAK ADA">TIDAK ADA</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="d3">DOSEN 4:</label>
+        <select id="d3" name="d3">
+          <option value="ADA">ADA</option>
+          <option value="TIDAK ADA">TIDAK ADA</option>
+        </select>
+      </div>
+
+      <button type="submit" id="btnSimpan">SIMPAN &amp; TAMPILKAN</button>
+    </form>
+  </main>
+
+  <footer>COPYRIGHT@KELOMPOK 3</footer>
+
+  <script>
+    // GANTI URL DI BAWAH DENGAN URL FIREBASE MILIKMU + "/panel.json"
+    const FIREBASE_URL = "https://panel-prodi-pif-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
+    // Muat status terakhir dari cloud saat halaman web dibuka
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const res = await fetch(FIREBASE_URL);
+        const data = await res.json();
+        if (data) {
+          if (data.ruangan) document.getElementById("ruangan").value = data.ruangan;
+          if (data.d0) document.getElementById("d0").value = data.d0;
+          if (data.d1) document.getElementById("d1").value = data.d1;
+          if (data.d2) document.getElementById("d2").value = data.d2;
+          if (data.d3) document.getElementById("d3").value = data.d3;
+        }
+      } catch (err) {
+        console.error("Gagal memuat data awal:", err);
+      }
+    });
+
+    // Kirim perubahan ke Firebase saat tombol diklik
+    document.getElementById("panelForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpan");
+      const notif = document.getElementById("notif");
+
+      btn.disabled = true;
+      btn.textContent = "MENYIMPAN...";
+
+      const payload = {
+        ruangan: document.getElementById("ruangan").value,
+        d0: document.getElementById("d0").value,
+        d1: document.getElementById("d1").value,
+        d2: document.getElementById("d2").value,
+        d3: document.getElementById("d3").value
+      };
+
+      try {
+        await fetch(FIREBASE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        notif.style.display = "block";
+        setTimeout(() => { notif.style.display = "none"; }, 3000);
+      } catch (err) {
+        alert("Gagal menyimpan data! Periksa koneksi internet.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "SIMPAN & TAMPILKAN";
+      }
+    });
+  </script>
+</body>
+</html>
