@@ -9,15 +9,16 @@
     header { background: #0f172a; color: #fff; text-align: center; padding: 18px 12px; }
     header h1 { margin: 0; font-size: 20px; letter-spacing: 1px; }
     header p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
-    main { flex: 1; max-width: 460px; width: 92%; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .group { margin-bottom: 15px; }
-    label { display: block; font-weight: bold; margin-bottom: 6px; color: #1e293b; font-size: 14px; }
-    select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #f8fafc; }
+    main { flex: 1; max-width: 500px; width: 92%; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .group { margin-bottom: 14px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; color: #1e293b; font-size: 13.5px; }
+    select, input[type="text"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #f8fafc; box-sizing: border-box; }
+    input[type="text"] { margin-bottom: 14px; background: #fff; }
     hr { border: none; border-top: 1px solid #e2e8f0; margin: 18px 0; }
-    button { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight:bold; cursor: pointer; margin-top: 8px; }
+    button { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; }
     button:hover { background: #1d4ed8; }
     button:disabled { background: #94a3b8; cursor: not-allowed; }
-    .notif { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 14px; text-align: center; font-size: 13px; font-weight: bold; }
+    .notif { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 14px; text-align: center; font-size: 13px; font-weight: bold; position: sticky; top: 10px; z-index: 10; }
     footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 14px; font-size: 12px; letter-spacing: 0.5px; }
   </style>
 </head>
@@ -42,38 +43,9 @@
 
       <hr>
 
-      <!-- Ubah tulisan label DOSEN 1 - DOSEN 4 sesuai nama dosen asli -->
-      <div class="group">
-        <label for="d0">DOSEN 1:</label>
-        <select id="d0" name="d0">
-          <option value="ADA">ADA</option>
-          <option value="TIDAK ADA">TIDAK ADA</option>
-        </select>
-      </div>
+      <input type="text" id="cariDosen" placeholder="Cari nama dosen...">
 
-      <div class="group">
-        <label for="d1">DOSEN 2:</label>
-        <select id="d1" name="d1">
-          <option value="ADA">ADA</option>
-          <option value="TIDAK ADA">TIDAK ADA</option>
-        </select>
-      </div>
-
-      <div class="group">
-        <label for="d2">DOSEN 3:</label>
-        <select id="d2" name="d2">
-          <option value="ADA">ADA</option>
-          <option value="TIDAK ADA">TIDAK ADA</option>
-        </select>
-      </div>
-
-      <div class="group">
-        <label for="d3">DOSEN 4:</label>
-        <select id="d3" name="d3">
-          <option value="ADA">ADA</option>
-          <option value="TIDAK ADA">TIDAK ADA</option>
-        </select>
-      </div>
+      <div id="daftarDropdownDosen"></div>
 
       <button type="submit" id="btnSimpan">SIMPAN &amp; TAMPILKAN</button>
     </form>
@@ -82,27 +54,68 @@
   <footer>COPYRIGHT@KELOMPOK 3</footer>
 
   <script>
-    // GANTI URL DI BAWAH DENGAN URL FIREBASE MILIKMU + "/panel.json"
     const FIREBASE_URL = "https://panel-prodi-pif-default-rtdb.asia-southeast1.firebasedatabase.app/panel.json";
 
-    // Muat status terakhir dari cloud saat halaman web dibuka
+    const daftarDosen = [
+      "Dr. Sigit Dwi Saputro, S.Pd. M.Pd.",
+      "Dr. Wanda Ramansyah, S.Pd., M.Pd.",
+      "Puji Rahayu Ningsih, S.Pd., M.Pd.",
+      "Dr. Ariesta Kartika Sari, S.Si., M.Pd.",
+      "Medika Risnasari, S.S.T., M.T.",
+      "Muchamad Arif, S.Pd., M.Pd.",
+      "Muhamad Afif Effindi, S.Kom., M.T.",
+      "Laili Cahyani, S.Kom., M.Kom.",
+      "Nuru Aini, S.Kom., M.Kom.",
+      "Prita Dellia, S.Kom., M.Kom.",
+      "Etistika Yuni Wijaya, S.Pd., M.Pd.",
+      "Muhlis Tahir, S.Pd., M.Tr. Kom.",
+      "Evy Maya Stefany, S.Pd., M.Pd.",
+      "Luluk Mauli Diana, S.SI., M.Pd.",
+      "Ana Tsalitsatun Ni'mah, S.Kom., M.Kom.",
+      "Krisna Raditya Pratama, M.Pd.",
+      "Muhammad Imron Romadhon, M.Pd.",
+      "Muhammad Zidni Ilman Nafi'a, M.Pd."
+    ];
+
+    const wadahDosen = document.getElementById("daftarDropdownDosen");
+    daftarDosen.forEach((nama, i) => {
+      wadahDosen.innerHTML += `
+        <div class="group item-dosen" data-nama="${nama.toLowerCase()}">
+          <label for="d${i}">${i + 1}. ${nama}:</label>
+          <select id="d${i}" name="d${i}">
+            <option value="ADA">ADA</option>
+            <option value="TIDAK ADA">TIDAK ADA</option>
+          </select>
+        </div>
+      `;
+    });
+
+    // Filter pencarian nama dosen
+    document.getElementById("cariDosen").addEventListener("input", (e) => {
+      const kataKunci = e.target.value.toLowerCase();
+      document.querySelectorAll(".item-dosen").forEach((el) => {
+        el.style.display = el.dataset.nama.includes(kataKunci) ? "block" : "none";
+      });
+    });
+
+    // Muat status terakhir dari Firebase saat halaman dibuka
     window.addEventListener("DOMContentLoaded", async () => {
       try {
         const res = await fetch(FIREBASE_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (data) {
           if (data.ruangan) document.getElementById("ruangan").value = data.ruangan;
-          if (data.d0) document.getElementById("d0").value = data.d0;
-          if (data.d1) document.getElementById("d1").value = data.d1;
-          if (data.d2) document.getElementById("d2").value = data.d2;
-          if (data.d3) document.getElementById("d3").value = data.d3;
+          daftarDosen.forEach((_, i) => {
+            if (data["d" + i]) document.getElementById("d" + i).value = data["d" + i];
+          });
         }
       } catch (err) {
         console.error("Gagal memuat data awal:", err);
       }
     });
 
-    // Kirim perubahan ke Firebase saat tombol diklik
+    // Simpan perubahan ke Firebase
     document.getElementById("panelForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnSimpan");
@@ -112,23 +125,26 @@
       btn.textContent = "MENYIMPAN...";
 
       const payload = {
-        ruangan: document.getElementById("ruangan").value,
-        d0: document.getElementById("d0").value,
-        d1: document.getElementById("d1").value,
-        d2: document.getElementById("d2").value,
-        d3: document.getElementById("d3").value
+        ruangan: document.getElementById("ruangan").value
       };
+      daftarDosen.forEach((_, i) => {
+        payload["d" + i] = document.getElementById("d" + i).value;
+      });
 
       try {
-        await fetch(FIREBASE_URL, {
+        const res = await fetch(FIREBASE_URL, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
+
+        if (!res.ok) {
+          throw new Error("Ditolak Firebase (Kode: " + res.status + "). Cek tab Rules.");
+        }
+
         notif.style.display = "block";
         setTimeout(() => { notif.style.display = "none"; }, 3000);
       } catch (err) {
-        alert("Gagal menyimpan data! Periksa koneksi internet.");
+        alert("Gagal menyimpan data: " + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "SIMPAN & TAMPILKAN";
