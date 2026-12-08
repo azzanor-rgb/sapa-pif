@@ -125,7 +125,8 @@
       btn.textContent = "MENYIMPAN...";
 
       const payload = {
-        ruangan: document.getElementById("ruangan").value
+        ruangan: document.getElementById("ruangan").value,
+        updatedAt: String(Date.now())
       };
       daftarDosen.forEach((_, i) => {
         payload["d" + i] = document.getElementById("d" + i).value;
