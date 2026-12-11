@@ -4,54 +4,531 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel Ruangan Prodi PIF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: #0f172a; color: #fff; text-align: center; padding: 18px 12px; }
-    header h1 { margin: 0; font-size: 20px; letter-spacing: 1px; }
-    header p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
-    main { flex: 1; max-width: 500px; width: 92%; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .group { margin-bottom: 14px; }
-    label { display: block; font-weight: bold; margin-bottom: 6px; color: #1e293b; font-size: 13.5px; }
-    select, input[type="text"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #f8fafc; box-sizing: border-box; }
-    input[type="text"] { margin-bottom: 14px; background: #fff; }
-    hr { border: none; border-top: 1px solid #e2e8f0; margin: 18px 0; }
-    button { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; }
-    button:hover { background: #1d4ed8; }
-    button:disabled { background: #94a3b8; cursor: not-allowed; }
-    .notif { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 14px; text-align: center; font-size: 13px; font-weight: bold; position: sticky; top: 10px; z-index: 10; }
-    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 14px; font-size: 12px; letter-spacing: 0.5px; }
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --ada-bg: #ecfdf5;
+      --ada-border: #10b981;
+      --ada-text: #047857;
+      --tidak-bg: #fef2f2;
+      --tidak-border: #ef4444;
+      --tidak-text: #b91c1c;
+      --rapat-bg: #fffbeb;
+      --rapat-border: #f59e0b;
+      --rapat-text: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 92px;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 24px 16px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+    }
+
+    .badge-prodi {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #e0e7ff;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #94a3b8;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .dot.online {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* CONTAINER */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: -16px auto 0;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    /* KARTU STATUS RUANGAN */
+    .room-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .room-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .room-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .room-btn:hover {
+      border-color: #94a3b8;
+    }
+
+    .room-btn .title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .room-btn .desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .room-btn.active-pif {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+    }
+
+    .room-btn.active-pif .title {
+      color: var(--primary);
+    }
+
+    .room-btn.active-rapat {
+      border-color: var(--rapat-border);
+      background: var(--rapat-bg);
+    }
+
+    .room-btn.active-rapat .title {
+      color: var(--rapat-text);
+    }
+
+    .rapat-warning {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .rapat-warning.show {
+      display: block;
+    }
+
+    /* TOOLBAR PENCARIAN & FILTER */
+    .toolbar {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* GRID CARD DOSEN */
+    .dosen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+
+    .dosen-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .dosen-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .dosen-card.status-ada {
+      border-left: 5px solid var(--ada-border);
+    }
+
+    .dosen-card.status-tidak {
+      border-left: 5px solid var(--tidak-border);
+      background: #fcfcfd;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dosen-card.status-tidak .avatar {
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .dosen-info {
+      flex: 1;
+    }
+
+    .dosen-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .dosen-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    /* TOMBOL TOGGLE STATUS DI DALAM CARD */
+    .status-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.selected-ada {
+      background: var(--ada-border);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+    .toggle-btn.selected-tidak {
+      background: var(--tidak-border);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+    }
+
+    /* TOAST NOTIFIKASI */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #065f46;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* STICKY SAVE BAR */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-save {
+      width: 100%;
+      max-width: 520px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.3);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-save:hover {
+      opacity: 0.95;
+    }
+
+    .btn-save:active {
+      transform: scale(0.99);
+    }
+
+    .btn-save:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+    }
+
+    @media (max-width: 520px) {
+      .room-options {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <div id="toast" class="toast">Data berhasil disimpan & dikirim ke LED Matrix!</div>
+
   <header>
+    <div class="badge-prodi">Pendidikan Informatika</div>
     <h1>PANEL RUANG PRODI PIF</h1>
-    <p>Kontrol Papan Informasi Digital</p>
+    <p>Sistem Kontrol Papan Informasi Digital</p>
+    <div class="sync-status">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Menghubungkan ke Cloud...</span>
+    </div>
   </header>
 
-  <main>
-    <div id="notif" class="notif">Data berhasil diperbarui ke LED Matrix!</div>
-
-    <form id="panelForm">
-      <div class="group">
-        <label for="ruangan">STATUS RUANGAN:</label>
-        <select id="ruangan" name="ruangan">
-          <option value="PIF">PIF</option>
-          <option value="RAPAT">RAPAT</option>
-        </select>
+  <main class="container">
+    <!-- STATUS RUANGAN -->
+    <section class="room-card">
+      <div class="section-title">
+        <span>Status Ruangan Utama</span>
       </div>
+      <div class="room-options">
+        <button type="button" id="btnModePif" class="room-btn active-pif" onclick="pilihRuangan('PIF')">
+          <span class="title">PIF (Normal)</span>
+          <span class="desc">Menampilkan tulisan PIF bergantian dengan daftar dosen</span>
+        </button>
+        <button type="button" id="btnModeRapat" class="room-btn" onclick="pilihRuangan('RAPAT')">
+          <span class="title">RAPAT (Terkunci)</span>
+          <span class="desc">Hanya menampilkan tulisan RAPAT tanpa daftar dosen</span>
+        </button>
+      </div>
+      <div id="rapatWarning" class="rapat-warning">
+        Mode RAPAT dipilih. Klik "SIMPAN & TAMPILKAN" di bawah agar LED Matrix mengunci tampilan RAPAT.
+      </div>
+    </section>
 
-      <hr>
+    <!-- TOOLBAR & FILTER -->
+    <section class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="cariDosen" placeholder="Cari nama atau gelar dosen...">
+      </div>
+      <div class="filter-pills">
+        <button type="button" class="pill active" data-filter="ALL" onclick="setFilter('ALL', this)">Semua (<span id="countAll">18</span>)</button>
+        <button type="button" class="pill" data-filter="ADA" onclick="setFilter('ADA', this)">Ada (<span id="countAda">18</span>)</button>
+        <button type="button" class="pill" data-filter="TIDAK ADA" onclick="setFilter('TIDAK ADA', this)">Tidak Ada (<span id="countTidak">0</span>)</button>
+      </div>
+    </section>
 
-      <input type="text" id="cariDosen" placeholder="Cari nama dosen...">
+    <!-- GRID CARD DOSEN -->
+    <section id="dosenGrid" class="dosen-grid"></section>
 
-      <div id="daftarDropdownDosen"></div>
-
-      <button type="submit" id="btnSimpan">SIMPAN &amp; TAMPILKAN</button>
-    </form>
+    <footer>COPYRIGHT@KELOMPOK 3</footer>
   </main>
 
-  <footer>COPYRIGHT@KELOMPOK 3</footer>
+  <!-- TOMBOL SIMPAN MELAYANG -->
+  <div class="sticky-bar">
+    <button type="button" id="btnSimpan" class="btn-save" onclick="simpanData()">SIMPAN &amp; TAMPILKAN</button>
+  </div>
 
   <script>
     const FIREBASE_URL = "https://panel-prodi-pif-default-rtdb.asia-southeast1.firebasedatabase.app/panel.json";
@@ -77,59 +554,133 @@
       "Muhammad Zidni Ilman Nafi'a, M.Pd."
     ];
 
-    const wadahDosen = document.getElementById("daftarDropdownDosen");
-    daftarDosen.forEach((nama, i) => {
-      wadahDosen.innerHTML += `
-        <div class="group item-dosen" data-nama="${nama.toLowerCase()}">
-          <label for="d${i}">${i + 1}. ${nama}:</label>
-          <select id="d${i}" name="d${i}">
-            <option value="ADA">ADA</option>
-            <option value="TIDAK ADA">TIDAK ADA</option>
-          </select>
-        </div>
-      `;
-    });
+    let statusRuangan = "PIF";
+    let statusDosen = Array(daftarDosen.length).fill("ADA");
+    let filterAktif = "ALL";
 
-    // Filter pencarian nama dosen
-    document.getElementById("cariDosen").addEventListener("input", (e) => {
-      const kataKunci = e.target.value.toLowerCase();
-      document.querySelectorAll(".item-dosen").forEach((el) => {
-        el.style.display = el.dataset.nama.includes(kataKunci) ? "block" : "none";
+    function ambilInisial(nama) {
+      const bersih = nama.replace(/Dr\.|S\.Pd\.|M\.Pd\.|S\.Si\.|S\.SI\.|S\.S\.T\.|M\.T\.|S\.Kom\.|M\.Kom\.|M\.Tr\.|Kom\.|,/g, "").trim();
+      const kata = bersih.split(/\s+/);
+      if (kata.length === 1) return kata[0].substring(0, 2).toUpperCase();
+      return (kata[0][0] + kata[1][0]).toUpperCase();
+    }
+
+    function pilihRuangan(mode) {
+      statusRuangan = mode;
+      const btnPif = document.getElementById("btnModePif");
+      const btnRapat = document.getElementById("btnModeRapat");
+      const warn = document.getElementById("rapatWarning");
+
+      btnPif.classList.remove("active-pif");
+      btnRapat.classList.remove("active-rapat");
+
+      if (mode === "RAPAT") {
+        btnRapat.classList.add("active-rapat");
+        warn.classList.add("show");
+      } else {
+        btnPif.classList.add("active-pif");
+        warn.classList.remove("show");
+      }
+    }
+
+    function ubahStatusDosen(index, nilai) {
+      statusDosen[index] = nilai;
+      renderCards();
+    }
+
+    function setFilter(filter, el) {
+      filterAktif = filter;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("dosenGrid");
+      const kataKunci = document.getElementById("cariDosen").value.toLowerCase();
+
+      let jmlAda = 0;
+      let jmlTidak = 0;
+      statusDosen.forEach(s => s === "ADA" ? jmlAda++ : jmlTidak++);
+
+      document.getElementById("countAll").textContent = daftarDosen.length;
+      document.getElementById("countAda").textContent = jmlAda;
+      document.getElementById("countTidak").textContent = jmlTidak;
+
+      grid.innerHTML = "";
+
+      daftarDosen.forEach((nama, i) => {
+        const status = statusDosen[i];
+        const cocokNama = nama.toLowerCase().includes(kataKunci);
+        const cocokFilter = (filterAktif === "ALL") || (status === filterAktif);
+
+        if (!cocokNama || !cocokFilter) return;
+
+        const isAda = status === "ADA";
+        const card = document.createElement("div");
+        card.className = `dosen-card ${isAda ? "status-ada" : "status-tidak"}`;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="avatar">${ambilInisial(nama)}</div>
+            <div class="dosen-info">
+              <div class="dosen-num">DOSEN #${String(i + 1).padStart(2, "0")}</div>
+              <div class="dosen-name">${nama}</div>
+            </div>
+          </div>
+          <div class="status-toggle">
+            <button type="button" class="toggle-btn ${isAda ? "selected-ada" : ""}" onclick="ubahStatusDosen(${i}, 'ADA')">ADA</button>
+            <button type="button" class="toggle-btn ${!isAda ? "selected-tidak" : ""}" onclick="ubahStatusDosen(${i}, 'TIDAK ADA')">TIDAK ADA</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
       });
-    });
+    }
 
-    // Muat status terakhir dari Firebase saat halaman dibuka
+    document.getElementById("cariDosen").addEventListener("input", renderCards);
+
+    // Muat data awal dari Firebase
     window.addEventListener("DOMContentLoaded", async () => {
+      renderCards();
+      const dot = document.getElementById("statusDot");
+      const text = document.getElementById("statusText");
+
       try {
         const res = await fetch(FIREBASE_URL);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
+
         if (data) {
-          if (data.ruangan) document.getElementById("ruangan").value = data.ruangan;
+          if (data.ruangan) pilihRuangan(data.ruangan);
           daftarDosen.forEach((_, i) => {
-            if (data["d" + i]) document.getElementById("d" + i).value = data["d" + i];
+            if (data["d" + i]) statusDosen[i] = data["d" + i];
           });
+          renderCards();
         }
+
+        dot.classList.add("online");
+        text.textContent = "Terhubung ke Cloud Database";
       } catch (err) {
         console.error("Gagal memuat data awal:", err);
+        text.textContent = "Mode Offline / Gagal Memuat";
       }
     });
 
-    // Kirim perubahan hanya saat tombol SIMPAN & TAMPILKAN ditekan
-    document.getElementById("panelForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    // Simpan ke Firebase saat tombol diklik
+    async function simpanData() {
       const btn = document.getElementById("btnSimpan");
-      const notif = document.getElementById("notif");
+      const toast = document.getElementById("toast");
 
       btn.disabled = true;
-      btn.textContent = "MENYIMPAN...";
+      btn.textContent = "MENYIMPAN PERUBAHAN...";
 
       const payload = {
-        ruangan: document.getElementById("ruangan").value,
+        ruangan: statusRuangan,
         updatedAt: String(Date.now())
       };
       daftarDosen.forEach((_, i) => {
-        payload["d" + i] = document.getElementById("d" + i).value;
+        payload["d" + i] = statusDosen[i];
       });
 
       try {
@@ -139,18 +690,21 @@
         });
 
         if (!res.ok) {
-          throw new Error("Ditolak Firebase (Kode: " + res.status + "). Cek tab Rules.");
+          throw new Error("Ditolak Firebase (Kode: " + res.status + ")");
         }
 
-        notif.style.display = "block";
-        setTimeout(() => { notif.style.display = "none"; }, 3000);
+        toast.textContent = statusRuangan === "RAPAT"
+          ? "Mode RAPAT diaktifkan pada LED Matrix!"
+          : "Status berhasil diperbarui ke LED Matrix!";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3200);
       } catch (err) {
         alert("Gagal menyimpan data: " + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "SIMPAN & TAMPILKAN";
       }
-    });
+    }
   </script>
 </body>
 </html>
