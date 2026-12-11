@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Ruangan Prodi PIF</title>
+  <title>Panel Informasi Ruang Prodi PIF</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,49 +40,350 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+    }
+
+    body.mode-dosen {
       padding-bottom: 92px;
     }
 
-    /* HEADER */
-    header {
+    /* ================= HALAMAN AUTH (LOGIN & BUAT AKUN) ================= */
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 24px 16px 28px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
     }
 
-    .badge-prodi {
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge-prodi-dark {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .auth-header h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .auth-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-option {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .role-option.selected {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+    }
+
+    .role-option .r-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .role-option.selected .r-title {
+      color: var(--primary);
+    }
+
+    .role-option .r-desc {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control.has-toggle {
+      padding-right: 54px;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--primary-light);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .alert-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .alert-box.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .alert-box.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+      transition: opacity 0.2s;
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .switch-hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .switch-hint button {
+      border: none;
+      background: transparent;
+      color: var(--primary-light);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ================= DASHBOARD UTAMA ================= */
+    #appView {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 20px 16px 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       color: #e0e7ff;
     }
 
-    header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
     }
 
-    header p {
+    .btn-logout:hover {
+      background: rgba(239, 68, 68, 0.35);
+    }
+
+    .header-title {
+      text-align: center;
+    }
+
+    .header-title h1 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .header-title p {
       font-size: 13px;
       color: #cbd5e1;
       margin-top: 4px;
+    }
+
+    .sync-wrap {
+      text-align: center;
+      margin-top: 10px;
     }
 
     .sync-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 12px;
       font-size: 12px;
       background: rgba(15, 23, 42, 0.45);
       padding: 5px 12px;
@@ -102,7 +403,6 @@
       box-shadow: 0 0 8px #10b981;
     }
 
-    /* CONTAINER */
     .container {
       width: 100%;
       max-width: 1040px;
@@ -111,26 +411,76 @@
       flex: 1;
     }
 
-    /* KARTU STATUS RUANGAN */
+    /* BANNER STATUS RUANGAN UNTUK MAHASISWA */
+    .student-room-banner {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .student-room-banner.pif-open {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .student-room-banner.rapat-lock {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .banner-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.85;
+    }
+
+    .banner-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .banner-desc {
+      font-size: 13px;
+      margin-top: 3px;
+      opacity: 0.9;
+    }
+
+    .banner-badge {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    /* KARTU KONTROL RUANGAN (KHUSUS DOSEN) */
     .room-card {
       background: var(--surface);
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-title {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--text-muted);
       margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .room-options {
@@ -152,12 +502,8 @@
       gap: 4px;
     }
 
-    .room-btn:hover {
-      border-color: #94a3b8;
-    }
-
     .room-btn .title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -232,7 +578,6 @@
       background: #f8fafc;
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .search-box input:focus {
@@ -265,7 +610,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .pill.active {
@@ -291,12 +635,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .dosen-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
     }
 
     .dosen-card.status-ada {
@@ -351,7 +689,46 @@
       line-height: 1.35;
     }
 
-    /* TOMBOL TOGGLE STATUS DI DALAM CARD */
+    /* BADGE STATUS READ-ONLY (MAHASISWA) */
+    .readonly-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .readonly-badge.ada {
+      background: var(--ada-bg);
+      color: var(--ada-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .readonly-badge.tidak {
+      background: var(--tidak-bg);
+      color: var(--tidak-text);
+      border: 1px solid #fecaca;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .readonly-badge.ada .status-indicator {
+      background: var(--ada-border);
+    }
+
+    .readonly-badge.tidak .status-indicator {
+      background: var(--tidak-border);
+    }
+
+    /* TOMBOL TOGGLE STATUS (DOSEN) */
     .status-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -371,7 +748,6 @@
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .toggle-btn.selected-ada {
@@ -386,7 +762,7 @@
       box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
     }
 
-    /* TOAST NOTIFIKASI */
+    /* TOAST & STICKY SAVE BAR */
     .toast {
       position: fixed;
       top: 18px;
@@ -400,7 +776,7 @@
       font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
       z-index: 100;
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.3s ease;
       text-align: center;
       max-width: 90%;
     }
@@ -409,18 +785,17 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* STICKY SAVE BAR */
     .sticky-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 12px 16px;
       z-index: 50;
-      display: flex;
+      display: none;
       justify-content: center;
     }
 
@@ -435,18 +810,8 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.4px;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(30, 58, 138, 0.3);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .btn-save:hover {
-      opacity: 0.95;
-    }
-
-    .btn-save:active {
-      transform: scale(0.99);
     }
 
     .btn-save:disabled {
@@ -457,7 +822,7 @@
 
     footer {
       text-align: center;
-      padding: 24px 16px 12px;
+      padding: 24px 16px 18px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
@@ -465,7 +830,8 @@
     }
 
     @media (max-width: 520px) {
-      .room-options {
+      .room-options,
+      .role-selector {
         grid-template-columns: 1fr;
       }
     }
@@ -473,65 +839,170 @@
 </head>
 <body>
 
-  <div id="toast" class="toast">Data berhasil disimpan & dikirim ke LED Matrix!</div>
+  <div id="toast" class="toast">Data berhasil diperbarui!</div>
 
-  <header>
-    <div class="badge-prodi">Pendidikan Informatika</div>
-    <h1>PANEL RUANG PRODI PIF</h1>
-    <p>Sistem Kontrol Papan Informasi Digital</p>
-    <div class="sync-status">
-      <span id="statusDot" class="dot"></span>
-      <span id="statusText">Menghubungkan ke Cloud...</span>
+  <!-- ================= HALAMAN LOGIN & BUAT AKUN ================= -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="badge-prodi-dark">Pendidikan Informatika</div>
+        <h1>PORTAL RUANG PRODI PIF</h1>
+        <p>Masuk dengan akun terdaftar atau buat akun baru</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active" onclick="gantiModeAuth('login')">Masuk (Login)</button>
+        <button type="button" id="tabRegister" class="auth-tab" onclick="gantiModeAuth('register')">Buat Akun</button>
+      </div>
+
+      <div id="authAlert" class="alert-box"></div>
+
+      <!-- FORM LOGIN -->
+      <form id="formLogin" onsubmit="prosesLogin(event)">
+        <div class="form-group">
+          <label for="loginUsn">Username</label>
+          <input type="text" id="loginUsn" class="form-control" placeholder="Masukkan username akun..." autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPass">Kata Sandi</label>
+          <div class="input-wrap">
+            <input type="password" id="loginPass" class="form-control has-toggle" placeholder="Masukkan kata sandi..." autocomplete="current-password" required>
+            <button type="button" class="toggle-pass" onclick="toggleSandi('loginPass', this)">Lihat</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnLoginSubmit" class="btn-primary">MASUK KE SISTEM</button>
+
+        <div class="switch-hint">
+          Belum punya akun? <button type="button" onclick="gantiModeAuth('register')">Buat Akun Sekarang</button>
+        </div>
+      </form>
+
+      <!-- FORM BUAT AKUN -->
+      <form id="formRegister" style="display:none;" onsubmit="prosesDaftar(event)">
+        <div class="form-group">
+          <label>Daftar Sebagai:</label>
+          <div class="role-selector">
+            <button type="button" id="optMahasiswa" class="role-option selected" onclick="pilihPeranDaftar('mahasiswa')">
+              <span class="r-title">Mahasiswa</span>
+              <span class="r-desc">Pantau status ruangan &amp; kehadiran dosen</span>
+            </button>
+            <button type="button" id="optDosen" class="role-option" onclick="pilihPeranDaftar('dosen')">
+              <span class="r-title">Dosen / Admin</span>
+              <span class="r-desc">Kontrol status ruangan &amp; papan LED Matrix</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regNama">Nama Lengkap</label>
+          <input type="text" id="regNama" class="form-control" placeholder="Contoh: Azza Nor Fakrudin" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regUsn">Username</label>
+          <input type="text" id="regUsn" class="form-control" placeholder="Contoh: azza_pif atau 250631100012" required>
+          <p class="helper-text">Gunakan huruf kecil, angka, atau garis bawah (_) tanpa spasi.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="regPass">Kata Sandi</label>
+          <div class="input-wrap">
+            <input type="password" id="regPass" class="form-control has-toggle" placeholder="Minimal 4 karakter..." required>
+            <button type="button" class="toggle-pass" onclick="toggleSandi('regPass', this)">Lihat</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnRegSubmit" class="btn-primary">SIMPAN &amp; BUAT AKUN</button>
+
+        <div class="switch-hint">
+          Sudah punya akun? <button type="button" onclick="gantiModeAuth('login')">Masuk di sini</button>
+        </div>
+      </form>
+
+      <div class="auth-footer">COPYRIGHT@KELOMPOK 3</div>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- STATUS RUANGAN -->
-    <section class="room-card">
-      <div class="section-title">
-        <span>Status Ruangan Utama</span>
+  <!-- ================= TAMPILAN DASHBOARD ================= -->
+  <div id="appView">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="top-bar">
+          <span id="userBadge" class="user-pill">Role</span>
+          <button type="button" class="btn-logout" onclick="logout()">Keluar / Ganti Akun</button>
+        </div>
+        <div class="header-title">
+          <h1>PANEL RUANG PRODI PIF</h1>
+          <p id="headerSubtitle">Informasi Kehadiran Dosen Pendidikan Informatika</p>
+        </div>
+        <div class="sync-wrap">
+          <div class="sync-status">
+            <span id="statusDot" class="dot"></span>
+            <span id="statusText">Menghubungkan ke Cloud...</span>
+          </div>
+        </div>
       </div>
-      <div class="room-options">
-        <button type="button" id="btnModePif" class="room-btn active-pif" onclick="pilihRuangan('PIF')">
-          <span class="title">PIF (Normal)</span>
-          <span class="desc">Menampilkan tulisan PIF bergantian dengan daftar dosen</span>
-        </button>
-        <button type="button" id="btnModeRapat" class="room-btn" onclick="pilihRuangan('RAPAT')">
-          <span class="title">RAPAT (Terkunci)</span>
-          <span class="desc">Hanya menampilkan tulisan RAPAT tanpa daftar dosen</span>
-        </button>
-      </div>
-      <div id="rapatWarning" class="rapat-warning">
-        Mode RAPAT dipilih. Klik "SIMPAN & TAMPILKAN" di bawah agar LED Matrix mengunci tampilan RAPAT.
-      </div>
-    </section>
+    </header>
 
-    <!-- TOOLBAR & FILTER -->
-    <section class="toolbar">
-      <div class="search-box">
-        <span class="search-icon">&#128269;</span>
-        <input type="text" id="cariDosen" placeholder="Cari nama atau gelar dosen...">
-      </div>
-      <div class="filter-pills">
-        <button type="button" class="pill active" data-filter="ALL" onclick="setFilter('ALL', this)">Semua (<span id="countAll">18</span>)</button>
-        <button type="button" class="pill" data-filter="ADA" onclick="setFilter('ADA', this)">Ada (<span id="countAda">18</span>)</button>
-        <button type="button" class="pill" data-filter="TIDAK ADA" onclick="setFilter('TIDAK ADA', this)">Tidak Ada (<span id="countTidak">0</span>)</button>
-      </div>
-    </section>
+    <main class="container">
+      <!-- BANNER STATUS RUANGAN (KHUSUS MAHASISWA) -->
+      <section id="studentRoomBanner" class="student-room-banner pif-open" style="display:none;">
+        <div>
+          <div class="banner-label">Status Ruang Prodi Saat Ini</div>
+          <div id="bannerTitle" class="banner-title">RUANG PRODI AKTIF (PIF)</div>
+          <div id="bannerDesc" class="banner-desc">Silakan cek daftar dosen di bawah sebelum menuju ruang prodi.</div>
+        </div>
+        <div id="bannerBadge" class="banner-badge">STATUS: PIF</div>
+      </section>
 
-    <!-- GRID CARD DOSEN -->
-    <section id="dosenGrid" class="dosen-grid"></section>
+      <!-- KONTROL STATUS RUANGAN (KHUSUS DOSEN) -->
+      <section id="dosenRoomControl" class="room-card" style="display:none;">
+        <div class="section-title">Kontrol Status Ruangan Utama (LED Matrix)</div>
+        <div class="room-options">
+          <button type="button" id="btnModePif" class="room-btn active-pif" onclick="pilihRuangan('PIF')">
+            <span class="title">PIF (Normal)</span>
+            <span class="desc">Menampilkan tulisan PIF bergantian dengan daftar dosen</span>
+          </button>
+          <button type="button" id="btnModeRapat" class="room-btn" onclick="pilihRuangan('RAPAT')">
+            <span class="title">RAPAT (Terkunci)</span>
+            <span class="desc">Hanya menampilkan tulisan RAPAT tanpa daftar dosen</span>
+          </button>
+        </div>
+        <div id="rapatWarning" class="rapat-warning">
+          Mode RAPAT dipilih. Tekan "SIMPAN & TAMPILKAN" di bawah agar papan LED dan halaman mahasiswa berubah ke mode RAPAT.
+        </div>
+      </section>
 
-    <footer>COPYRIGHT@KELOMPOK 3</footer>
-  </main>
+      <!-- TOOLBAR PENCARIAN & FILTER -->
+      <section class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="cariDosen" placeholder="Cari nama atau gelar dosen...">
+        </div>
+        <div class="filter-pills">
+          <button type="button" class="pill active" onclick="setFilter('ALL', this)">Semua (<span id="countAll">18</span>)</button>
+          <button type="button" class="pill" onclick="setFilter('ADA', this)">Ada (<span id="countAda">18</span>)</button>
+          <button type="button" class="pill" onclick="setFilter('TIDAK ADA', this)">Tidak Ada (<span id="countTidak">0</span>)</button>
+        </div>
+      </section>
 
-  <!-- TOMBOL SIMPAN MELAYANG -->
-  <div class="sticky-bar">
-    <button type="button" id="btnSimpan" class="btn-save" onclick="simpanData()">SIMPAN &amp; TAMPILKAN</button>
+      <!-- GRID CARD DOSEN -->
+      <section id="dosenGrid" class="dosen-grid"></section>
+
+      <footer>COPYRIGHT@KELOMPOK 3</footer>
+    </main>
+
+    <!-- TOMBOL SIMPAN MELAYANG (KHUSUS DOSEN) -->
+    <div id="stickySaveBar" class="sticky-bar">
+      <button type="button" id="btnSimpan" class="btn-save" onclick="simpanData()">SIMPAN &amp; TAMPILKAN</button>
+    </div>
   </div>
 
   <script>
-    const FIREBASE_URL = "https://panel-prodi-pif-default-rtdb.asia-southeast1.firebasedatabase.app/panel.json";
+    const FIREBASE_BASE = "https://panel-prodi-pif-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_PANEL_URL = FIREBASE_BASE + "/panel.json";
 
     const daftarDosen = [
       "Dr. Sigit Dwi Saputro, S.Pd. M.Pd.",
@@ -554,10 +1025,243 @@
       "Muhammad Zidni Ilman Nafi'a, M.Pd."
     ];
 
+    let peranDaftarPilihan = "mahasiswa";
+    let userAktif = null;
     let statusRuangan = "PIF";
     let statusDosen = Array(daftarDosen.length).fill("ADA");
     let filterAktif = "ALL";
+    let intervalAutoSync = null;
 
+    // ================= HELPER KEAMANAN & VALIDASI =================
+    function bersihkanUsername(raw) {
+      return raw.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+    }
+
+    async function hashSandi(teks) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode("pif_salt_" + teks);
+        const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hashBuf))
+          .map(b => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      // Fallback jika dibuka tanpa HTTPS
+      let h = 0;
+      for (let i = 0; i < teks.length; i++) {
+        h = ((h << 5) - h) + teks.charCodeAt(i);
+        h |= 0;
+      }
+      return "fb_" + Math.abs(h).toString(16);
+    }
+
+    function toggleSandi(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Tutup";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Lihat";
+      }
+    }
+
+    function tampilkanAlertAuth(pesan, tipe) {
+      const box = document.getElementById("authAlert");
+      box.textContent = pesan;
+      box.className = "alert-box " + tipe;
+      box.style.display = "block";
+    }
+
+    function sembunyikanAlertAuth() {
+      document.getElementById("authAlert").style.display = "none";
+    }
+
+    // ================= NAVIGASI LOGIN & BUAT AKUN =================
+    function gantiModeAuth(mode) {
+      sembunyikanAlertAuth();
+      const isLogin = mode === "login";
+
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+
+      document.getElementById("formLogin").style.display = isLogin ? "block" : "none";
+      document.getElementById("formRegister").style.display = isLogin ? "none" : "block";
+    }
+
+    function pilihPeranDaftar(peran) {
+      peranDaftarPilihan = peran;
+      document.getElementById("optMahasiswa").classList.toggle("selected", peran === "mahasiswa");
+      document.getElementById("optDosen").classList.toggle("selected", peran === "dosen");
+    }
+
+    // ================= PROSES BUAT AKUN BARU =================
+    async function prosesDaftar(e) {
+      e.preventDefault();
+      sembunyikanAlertAuth();
+
+      const nama = document.getElementById("regNama").value.trim();
+      const usnRaw = document.getElementById("regUsn").value;
+      const usn = bersihkanUsername(usnRaw);
+      const sandi = document.getElementById("regPass").value;
+      const btn = document.getElementById("btnRegSubmit");
+
+      if (nama.length < 3) {
+        tampilkanAlertAuth("Nama lengkap minimal 3 karakter.", "error");
+        return;
+      }
+      if (usn.length < 4 || usn !== usnRaw.trim().toLowerCase()) {
+        tampilkanAlertAuth("Username minimal 4 karakter dan hanya boleh berisi huruf kecil, angka, atau garis bawah (_).", "error");
+        return;
+      }
+      if (sandi.length < 4) {
+        tampilkanAlertAuth("Kata sandi minimal 4 karakter.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "MENYIMPAN AKUN...";
+
+      try {
+        const userUrl = `${FIREBASE_BASE}/users/${usn}.json`;
+
+        // Cek apakah username sudah terdaftar
+        const cekRes = await fetch(userUrl);
+        if (!cekRes.ok) throw new Error("Gagal terhubung ke database (" + cekRes.status + ")");
+        const existingUser = await cekRes.json();
+
+        if (existingUser !== null) {
+          tampilkanAlertAuth(`Username "${usn}" sudah dipakai! Gunakan username lain.`, "error");
+          return;
+        }
+
+        const sandiHash = await hashSandi(sandi);
+        const dataAkunBaru = {
+          nama: nama,
+          username: usn,
+          passwordHash: sandiHash,
+          role: peranDaftarPilihan,
+          createdAt: new Date().toISOString()
+        };
+
+        const simpanRes = await fetch(userUrl, {
+          method: "PUT",
+          body: JSON.stringify(dataAkunBaru)
+        });
+
+        if (!simpanRes.ok) {
+          throw new Error("Gagal menyimpan akun (" + simpanRes.status + ")");
+        }
+
+        // Reset form register dan arahkan ke tab Login
+        document.getElementById("formRegister").reset();
+        pilihPeranDaftar("mahasiswa");
+        gantiModeAuth("login");
+        document.getElementById("loginUsn").value = usn;
+        document.getElementById("loginPass").value = "";
+
+        const labelPeran = dataAkunBaru.role === "dosen" ? "Dosen / Admin" : "Mahasiswa";
+        tampilkanAlertAuth(`Akun ${labelPeran} (${usn}) berhasil dibuat! Silakan masukkan kata sandi untuk masuk.`, "success");
+      } catch (err) {
+        tampilkanAlertAuth("Terjadi kesalahan: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "SIMPAN & BUAT AKUN";
+      }
+    }
+
+    // ================= PROSES LOGIN =================
+    async function prosesLogin(e) {
+      e.preventDefault();
+      sembunyikanAlertAuth();
+
+      const usn = bersihkanUsername(document.getElementById("loginUsn").value);
+      const sandi = document.getElementById("loginPass").value;
+      const btn = document.getElementById("btnLoginSubmit");
+
+      if (!usn || !sandi) {
+        tampilkanAlertAuth("Isi username dan kata sandi terlebih dahulu.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "MEMERIKSA AKUN...";
+
+      try {
+        const userUrl = `${FIREBASE_BASE}/users/${usn}.json`;
+        const res = await fetch(userUrl);
+        if (!res.ok) throw new Error("Gagal terhubung ke server (" + res.status + ")");
+
+        const dataAkun = await res.json();
+        if (!dataAkun) {
+          tampilkanAlertAuth("Akun tidak ditemukan! Silakan klik 'Buat Akun' terlebih dahulu.", "error");
+          return;
+        }
+
+        const sandiHash = await hashSandi(sandi);
+        if (dataAkun.passwordHash !== sandiHash) {
+          tampilkanAlertAuth("Kata sandi salah! Silakan coba lagi.", "error");
+          return;
+        }
+
+        const sesiUser = {
+          nama: dataAkun.nama,
+          username: dataAkun.username,
+          role: dataAkun.role
+        };
+
+        sessionStorage.setItem("pif_user_session", JSON.stringify(sesiUser));
+        masukKeDashboard(sesiUser);
+      } catch (err) {
+        tampilkanAlertAuth("Gagal masuk: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "MASUK KE SISTEM";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("pif_user_session");
+      if (intervalAutoSync) clearInterval(intervalAutoSync);
+
+      userAktif = null;
+      document.body.classList.remove("mode-dosen");
+      document.getElementById("appView").style.display = "none";
+      document.getElementById("authView").style.display = "flex";
+      document.getElementById("loginPass").value = "";
+      sembunyikanAlertAuth();
+    }
+
+    function masukKeDashboard(user) {
+      userAktif = user;
+
+      document.getElementById("authView").style.display = "none";
+      document.getElementById("appView").style.display = "flex";
+
+      const isDosen = user.role === "dosen";
+      document.body.classList.toggle("mode-dosen", isDosen);
+
+      document.getElementById("userBadge").textContent = isDosen
+        ? `Admin / Dosen: ${user.nama}`
+        : `Mahasiswa: ${user.nama}`;
+
+      document.getElementById("headerSubtitle").textContent = isDosen
+        ? "Kelola Status Ruangan & Kehadiran Dosen ke Papan LED"
+        : "Pantau Kehadiran Dosen Secara Real-Time Tanpa Menunggu di Ruangan";
+
+      document.getElementById("dosenRoomControl").style.display = isDosen ? "block" : "none";
+      document.getElementById("stickySaveBar").style.display = isDosen ? "flex" : "none";
+      document.getElementById("studentRoomBanner").style.display = isDosen ? "none" : "flex";
+
+      renderCards();
+      muatDataFirebase();
+
+      if (intervalAutoSync) clearInterval(intervalAutoSync);
+      if (!isDosen) {
+        intervalAutoSync = setInterval(muatDataFirebase, 5000);
+      }
+    }
+
+    // ================= LOGIKA TAMPILAN & DATA PANEL =================
     function ambilInisial(nama) {
       const bersih = nama.replace(/Dr\.|S\.Pd\.|M\.Pd\.|S\.Si\.|S\.SI\.|S\.S\.T\.|M\.T\.|S\.Kom\.|M\.Kom\.|M\.Tr\.|Kom\.|,/g, "").trim();
       const kata = bersih.split(/\s+/);
@@ -565,25 +1269,41 @@
       return (kata[0][0] + kata[1][0]).toUpperCase();
     }
 
-    function pilihRuangan(mode) {
-      statusRuangan = mode;
+    function perbaruiTampilanRuangan() {
       const btnPif = document.getElementById("btnModePif");
       const btnRapat = document.getElementById("btnModeRapat");
       const warn = document.getElementById("rapatWarning");
 
-      btnPif.classList.remove("active-pif");
-      btnRapat.classList.remove("active-rapat");
+      btnPif.classList.toggle("active-pif", statusRuangan === "PIF");
+      btnRapat.classList.toggle("active-rapat", statusRuangan === "RAPAT");
+      warn.classList.toggle("show", statusRuangan === "RAPAT");
 
-      if (mode === "RAPAT") {
-        btnRapat.classList.add("active-rapat");
-        warn.classList.add("show");
+      const banner = document.getElementById("studentRoomBanner");
+      const bTitle = document.getElementById("bannerTitle");
+      const bDesc = document.getElementById("bannerDesc");
+      const bBadge = document.getElementById("bannerBadge");
+
+      if (statusRuangan === "RAPAT") {
+        banner.className = "student-room-banner rapat-lock";
+        bTitle.textContent = "RUANG PRODI SEDANG RAPAT";
+        bDesc.textContent = "Papan LED sedang menampilkan status RAPAT. Mohon menunggu hingga rapat selesai.";
+        bBadge.textContent = "STATUS: RAPAT";
       } else {
-        btnPif.classList.add("active-pif");
-        warn.classList.remove("show");
+        banner.className = "student-room-banner pif-open";
+        bTitle.textContent = "RUANG PRODI AKTIF (PIF)";
+        bDesc.textContent = "Cek status kehadiran dosen di bawah sebelum menemui dosen di ruangan.";
+        bBadge.textContent = "STATUS: PIF";
       }
     }
 
+    function pilihRuangan(mode) {
+      if (!userAktif || userAktif.role !== "dosen") return;
+      statusRuangan = mode;
+      perbaruiTampilanRuangan();
+    }
+
     function ubahStatusDosen(index, nilai) {
+      if (!userAktif || userAktif.role !== "dosen") return;
       statusDosen[index] = nilai;
       renderCards();
     }
@@ -608,6 +1328,7 @@
       document.getElementById("countTidak").textContent = jmlTidak;
 
       grid.innerHTML = "";
+      const isDosen = userAktif && userAktif.role === "dosen";
 
       daftarDosen.forEach((nama, i) => {
         const status = statusDosen[i];
@@ -620,6 +1341,16 @@
         const card = document.createElement("div");
         card.className = `dosen-card ${isAda ? "status-ada" : "status-tidak"}`;
 
+        const aksiHtml = isDosen
+          ? `<div class="status-toggle">
+               <button type="button" class="toggle-btn ${isAda ? "selected-ada" : ""}" onclick="ubahStatusDosen(${i}, 'ADA')">ADA</button>
+               <button type="button" class="toggle-btn ${!isAda ? "selected-tidak" : ""}" onclick="ubahStatusDosen(${i}, 'TIDAK ADA')">TIDAK ADA</button>
+             </div>`
+          : `<div class="readonly-badge ${isAda ? "ada" : "tidak"}">
+               <span class="status-indicator"></span>
+               <span>${isAda ? "DOSEN ADA DI RUANGAN" : "TIDAK ADA DI RUANGAN"}</span>
+             </div>`;
+
         card.innerHTML = `
           <div class="card-header">
             <div class="avatar">${ambilInisial(nama)}</div>
@@ -628,10 +1359,7 @@
               <div class="dosen-name">${nama}</div>
             </div>
           </div>
-          <div class="status-toggle">
-            <button type="button" class="toggle-btn ${isAda ? "selected-ada" : ""}" onclick="ubahStatusDosen(${i}, 'ADA')">ADA</button>
-            <button type="button" class="toggle-btn ${!isAda ? "selected-tidak" : ""}" onclick="ubahStatusDosen(${i}, 'TIDAK ADA')">TIDAK ADA</button>
-          </div>
+          ${aksiHtml}
         `;
 
         grid.appendChild(card);
@@ -640,35 +1368,38 @@
 
     document.getElementById("cariDosen").addEventListener("input", renderCards);
 
-    // Muat data awal dari Firebase
-    window.addEventListener("DOMContentLoaded", async () => {
-      renderCards();
+    async function muatDataFirebase() {
       const dot = document.getElementById("statusDot");
       const text = document.getElementById("statusText");
 
       try {
-        const res = await fetch(FIREBASE_URL);
+        const res = await fetch(FIREBASE_PANEL_URL);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
         if (data) {
-          if (data.ruangan) pilihRuangan(data.ruangan);
+          if (data.ruangan) statusRuangan = data.ruangan;
           daftarDosen.forEach((_, i) => {
             if (data["d" + i]) statusDosen[i] = data["d" + i];
           });
+          perbaruiTampilanRuangan();
           renderCards();
         }
 
         dot.classList.add("online");
-        text.textContent = "Terhubung ke Cloud Database";
+        text.textContent = userAktif && userAktif.role === "mahasiswa"
+          ? "Live Sync Aktif (Otomatis Terbarui)"
+          : "Terhubung ke Cloud Database";
       } catch (err) {
-        console.error("Gagal memuat data awal:", err);
-        text.textContent = "Mode Offline / Gagal Memuat";
+        console.error("Gagal memuat data:", err);
+        dot.classList.remove("online");
+        text.textContent = "Gagal Sinkronisasi Cloud";
       }
-    });
+    }
 
-    // Simpan ke Firebase saat tombol diklik
     async function simpanData() {
+      if (!userAktif || userAktif.role !== "dosen") return;
+
       const btn = document.getElementById("btnSimpan");
       const toast = document.getElementById("toast");
 
@@ -677,14 +1408,15 @@
 
       const payload = {
         ruangan: statusRuangan,
-        updatedAt: String(Date.now())
+        updatedAt: String(Date.now()),
+        updatedBy: userAktif.username
       };
       daftarDosen.forEach((_, i) => {
         payload["d" + i] = statusDosen[i];
       });
 
       try {
-        const res = await fetch(FIREBASE_URL, {
+        const res = await fetch(FIREBASE_PANEL_URL, {
           method: "PUT",
           body: JSON.stringify(payload)
         });
@@ -694,8 +1426,8 @@
         }
 
         toast.textContent = statusRuangan === "RAPAT"
-          ? "Mode RAPAT diaktifkan pada LED Matrix!"
-          : "Status berhasil diperbarui ke LED Matrix!";
+          ? "Mode RAPAT diaktifkan pada LED Matrix & Web Mahasiswa!"
+          : "Status berhasil diperbarui ke LED Matrix & Web Mahasiswa!";
         toast.classList.add("show");
         setTimeout(() => toast.classList.remove("show"), 3200);
       } catch (err) {
@@ -705,6 +1437,18 @@
         btn.textContent = "SIMPAN & TAMPILKAN";
       }
     }
+
+    // Pulihkan sesi login jika halaman di-refresh
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedSession = sessionStorage.getItem("pif_user_session");
+      if (savedSession) {
+        try {
+          masukKeDashboard(JSON.parse(savedSession));
+        } catch (e) {
+          sessionStorage.removeItem("pif_user_session");
+        }
+      }
+    });
   </script>
 </body>
 </html>
